@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rent vs Buy Calculator for IT equipment | CJPL (prototype)</title>
+<meta name="description" content="Compare the after-tax cost of renting and buying laptops, desktops, workstations and Mac systems, using your own quantity, tenure and tax position.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#12293F;--teal:#0E7C73;--tealbg:#E7F3F1;--or:#B8540B;--ink:#16202B;--mu:#5B6773;--ln:#D9E0E6;--bg:#F4F7F9;box-sizing:border-box}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif}
+a{color:var(--teal)}h1,h2,h3{margin:0;line-height:1.2}
+.top{background:#fff;border-bottom:1px solid var(--ln)}.bar{max-width:1120px;margin:0 auto;padding:12px 18px;display:flex;align-items:center;gap:18px}
+.logo{font-weight:700;color:var(--navy);font-size:20px;margin-right:auto}.bar a{text-decoration:none;color:var(--ink);font-size:14px}
+.btn{font:inherit;font-weight:600;font-size:14px;border-radius:7px;padding:9px 14px;border:1px solid var(--ln);background:#fff;color:var(--ink);cursor:pointer}.btn.p{background:var(--teal);border-color:var(--teal);color:#fff}
+.hero{background:var(--navy);color:#fff;border-bottom:4px solid var(--teal)}.hero div{max-width:1120px;margin:0 auto;padding:30px 18px}.hero h1{font-size:clamp(26px,4vw,36px)}.hero p{margin:8px 0 0;color:#C9D6E2;max-width:70ch}
+.note{background:#FFF4E5;border-bottom:1px solid #F1D5A8;font-size:13px;text-align:center;padding:6px 12px;color:#6A4A12}
+main{max-width:1120px;margin:22px auto;padding:0 18px;display:grid;grid-template-columns:360px 1fr;gap:18px;align-items:start}
+.card{background:#fff;border:1px solid var(--ln);border-radius:10px;padding:16px}.in{display:grid;gap:12px}
+.sec{font-size:12px;font-weight:700;letter-spacing:.02em;color:var(--teal);margin-bottom:8px}
+label{display:block;font-size:13px;font-weight:600;margin:10px 0 4px}label:first-of-type{margin-top:0}
+input,select,textarea{width:100%;font:inherit;padding:9px 10px;border:1px solid var(--ln);border-radius:7px;background:#F6F9FA;color:var(--ink)}input[type=range]{padding:0;accent-color:var(--teal);background:none}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.seg button{padding:9px;border:1px solid var(--ln);border-radius:7px;background:#fff;font:inherit;font-weight:600;cursor:pointer}.seg button.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+details summary{cursor:pointer;font-weight:600;font-size:13px;color:var(--navy);margin-top:12px}.two{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px}
+.res{display:grid;gap:14px}.head{border-left:5px solid var(--teal);background:#fff}.head.buy{border-left-color:var(--or)}.head small{color:var(--mu)}.head h2{font-size:clamp(21px,3vw,28px);margin:4px 0}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.cards div{background:#fff;border:1px solid var(--ln);border-radius:9px;padding:11px}.cards small{color:var(--mu);display:block;font-size:12px}.cards b{font-size:20px;display:block;margin:2px 0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}.tabs button{font:inherit;font-size:13px;font-weight:600;padding:7px 12px;border:1px solid var(--ln);border-radius:7px;background:#fff;cursor:pointer}.tabs button.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:8px 6px;border-bottom:1px solid var(--ln);text-align:right}th:first-child,td:first-child{text-align:left}th{color:var(--mu);font-weight:600;font-size:12px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.fine{font-size:12px;color:var(--mu);margin:10px 0 0}
+section.w{max-width:1120px;margin:26px auto;padding:0 18px}section.w h2{font-size:24px;margin-bottom:6px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin-top:12px}
+.usp{background:var(--navy);color:#fff;border-radius:12px;padding:22px}.usp h2{color:#fff}.usp p{color:#C9D6E2}.age{display:grid;gap:10px;margin-top:14px}.age span{font-size:12px;color:#C9D6E2}
+.trk{display:flex;height:26px;border-radius:6px;overflow:hidden;background:#0B1B2B}.trk i{display:block;height:100%;border-right:2px solid var(--navy);font-style:normal;font-size:11px;line-height:26px;padding-left:7px;color:#fff;white-space:nowrap;overflow:hidden}
+dialog{border:0;border-radius:12px;max-width:460px;width:calc(100% - 24px);padding:20px}dialog::backdrop{background:rgba(10,20,30,.55)}.sum{background:var(--tealbg);border-radius:8px;padding:10px;font-size:13px;margin:10px 0}.hp{position:absolute;left:-9999px}
+.sticky{display:none}
+@media(max-width:860px){main{grid-template-columns:1fr}.cards{grid-template-columns:1fr 1fr}.bar a{display:none}.sticky{display:flex;position:fixed;left:0;right:0;bottom:0;gap:8px;padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));background:#fff;border-top:1px solid var(--ln);z-index:5}.sticky .btn{flex:1}body{padding-bottom:70px}}
+@media print{.top,.note,.in,.acts,.sticky,.tabs,section.w,.btn{display:none!important}main{display:block}.hero{border:0}}
+</style></head><body>
+<div class="top"><div class="bar"><span class="logo">CJPL</span><a href="#">Home</a><a href="#specs">Rental</a><a href="#usp">Resources</a><a href="tel:+918130270000">Contact</a><button class="btn p" data-quote>Get a quote</button></div></div>
+<div class="hero"><div><h1>Rent vs Buy Calculator</h1><p>See what renting IT equipment costs compared with buying it, after tax and GST, using your own numbers.</p></div></div>
+<div class="note">Prototype: equipment prices and rents are approximate sample rates, not a quotation.</div>
+<main>
+<div class="in">
+ <div class="card"><div class="sec">1. Your requirement</div>
+  <label for="eq">Equipment</label><select id="eq"></select>
+  <label for="n">Number of units</label><input id="n" type="number" min="1" max="2000" data-k="n">
+  <div class="two"><div><label for="p">Price per unit if bought (₹, ex-GST)</label><input id="p" type="number" min="1000" data-k="p"></div><div><label for="r">Monthly rent per unit (₹, ex-GST)</label><input id="r" type="number" min="100" data-k="r"></div></div>
+  <label for="T">Duration needed: <b id="Tl"></b></label><input id="T" type="range" min="1" max="60" data-k="T"></div>
+ <div class="card"><div class="sec">2. If you bought it</div><div class="seg"><button data-mode="cash">Pay cash</button><button data-mode="loan">Bank loan</button></div></div>
+ <div class="card"><div class="sec">3. Tax and GST</div>
+  <label for="tax">Business type</label><select id="tax"><option value="25.17">Company, new regime (25.17%)</option><option value="31.2">LLP or firm (31.2%)</option><option value="0">No tax benefit (0%)</option><option value="c">Custom rate</option></select>
+  <div class="two"><div><label for="gstc">GST input credit</label><select id="gstc"><option value="1">Yes, we claim it</option><option value="0">No</option></select></div><div><label for="k">Cost of money (% a year)</label><input id="k" type="number" step="0.5" data-k="k"></div></div></div>
+ <div class="card"><div class="sec">4. Latest technology</div><label for="refresh">Move to the newest models</label><select id="refresh" data-k="refresh"><option value="0">No refresh: keep the same devices</option><option value="24">Refresh every 24 months</option><option value="36">Refresh every 36 months</option><option value="48">Refresh every 48 months</option></select>
+  <p class="fine">With rent, the swap is part of the plan (terms in your rental agreement). With buying, a refresh means buying again.</p>
+  <details><summary>Ownership and rental assumptions</summary><div class="two">
+  <div><label>Tax rate %</label><input data-k="tau" type="number" step="0.01"></div><div><label>GST rate %</label><input data-k="g" type="number"></div>
+  <div><label>Setup per unit (₹)</label><input data-k="setup" type="number"></div><div><label>Running cost % of price / year</label><input data-k="run" type="number" step="0.5"></div>
+  <div><label>Resale value fall % / year</label><input data-k="dec" type="number"></div><div><label>Selling cost % of resale</label><input data-k="sell" type="number"></div>
+  <div><label>Tax book value fall % / year</label><input data-k="wdv" type="number"></div><div><label>Price change at refresh %</label><input data-k="delta" type="number"></div>
+  <div><label>Loan interest % / year</label><input data-k="loanRate" type="number" step="0.5"></div><div><label>Loan term (months)</label><input data-k="loanTerm" type="number"></div></div>
+  <p class="fine">Running costs cover maintenance, insurance and a breakdown allowance. Rent includes support and replacement.</p><button class="btn" id="reset" style="margin-top:8px">Reset to defaults</button></details></div>
+</div>
+<div class="res" id="out">
+ <div class="card head" id="head"></div><div class="cards" id="cards"></div>
+ <div class="card"><div class="tabs"><button data-tab="c" class="on">Cost over time</button><button data-tab="b">Cost breakdown</button><button data-tab="y">Year by year</button></div><div id="tab"></div><p id="sent" style="margin:10px 0 0;font-weight:500"></p>
+  <div class="acts"><button class="btn p" data-quote>Get an exact quote</button><button class="btn" id="wa">Share on WhatsApp</button><button class="btn" onclick="print()">Download PDF</button><a class="btn" href="tel:+918130270000" style="text-decoration:none">Call CJPL</a></div>
+  <p class="fine" id="fine"></p></div>
+</div></main>
+<section class="w" id="usp"><div class="usp"><h2>Rent, and stay on the latest technology</h2><p>New processor generations arrive regularly. Bought devices stay as they were on day one and age every year. Rented devices can be swapped for newer models at each refresh, with no resale and no second purchase.</p><div class="age" id="age"></div><p class="fine" style="color:#9FB3C6">Illustration only. Refresh terms depend on your rental agreement.</p></div></section>
+<section class="w" id="specs"><h2>What you can compare</h2><p style="color:var(--mu);margin:0">Options follow the ranges on the CJPL bulk rental page. Sample prices and rents below are approximate.</p>
+<div class="grid"><div class="card"><h3>Laptops</h3><p class="fine">Intel Core i5 / i7, Core Ultra 5 / 7, AMD and GPU options · 8, 16, 32 GB+ RAM · 256, 512 GB, 1 TB+ SSD</p></div><div class="card"><h3>Desktops and workstations</h3><p class="fine">HP, Lenovo, Dell · Core i5 / i7, Ultra 5 / 7, AMD and GPU options · 8, 16, 32 GB+ RAM · 256 GB to 1 TB+ SSD</p></div><div class="card"><h3>Mac systems</h3><p class="fine">MacBook Air and Pro · Apple M3, M4, M5 and Pro chips · 8, 16, 32 GB+ memory · 256 GB to 1 TB storage</p></div></div>
+<div class="card" style="margin-top:12px;overflow:auto"><table id="cat"></table></div></section>
+<section class="w"><p class="fine">Results are estimates based on the stated assumptions. They are not tax, accounting or financial advice, and rates are samples, not a quotation. Rates as of: 5 Dec 2026. Have Finance or a chartered accountant confirm tax and GST treatment. CJPL · C-129, Naraina Industrial Area, Phase 1, New Delhi 110028 · contact@cjpl.in · +91 81302 70000</p></section>
+<div class="sticky"><button class="btn p" data-quote>Get a quote</button><button class="btn" id="wa2">WhatsApp</button></div>
+<dialog id="dlg"><div id="dbody"></div></dialog>
+<script>
+const CONFIG={FORM_ENDPOINT:'',EMAIL:'contact@cjpl.in',PHONE:'+918130270000'}; // set FORM_ENDPOINT (for example a Formspree URL) to receive leads by form
+const CALC={
+ core(o,m,pu){
+  const rm=Math.pow(1+o.k,1/12)-1,v=1/(1+rm),n=o.n,tau=o.tau,g=o.g;
+  const c0=n*(pu+o.setup),gst0=c0*g,base=o.gstCredit?c0:c0+gst0;
+  const P={purchase:0,gst:0,run:0,tax:0,resale:0};
+  if(o.mode==='loan'){const i=o.loanRate/12,N=o.loanTerm,emi=i>0?c0*i/(1-Math.pow(1+i,-N)):c0/N;let bal=c0,pv=0,sh=0;
+   for(let t=1;t<=Math.min(m,N);t++){const it=bal*i;bal-=emi-it;pv+=emi*Math.pow(v,t);sh+=tau*it*Math.pow(v,t)}
+   if(m<N)pv+=bal*Math.pow(v,m);P.purchase=pv;P.tax-=sh}else P.purchase=c0;
+  P.gst=o.gstCredit?gst0*(1-v):gst0;
+  const run=n*pu*o.runPct/12*(1-tau);for(let t=1;t<=m;t++)P.run+=run*Math.pow(v,t);
+  let wdv=base;for(let y=1;y<=Math.floor(m/12);y++){const dep=wdv*o.wdv;P.tax-=tau*dep*Math.pow(v,12*y);wdv-=dep}
+  const S=n*pu*Math.pow(1-o.dec,m/12)*(1-o.sell);P.resale=-S*Math.pow(v,m);P.tax-=tau*(wdv-S)*Math.pow(v,m);
+  P.total=P.purchase+P.gst+P.run+P.tax+P.resale;return P},
+ buy(o,m){const R=o.refresh,T={purchase:0,gst:0,run:0,tax:0,resale:0,total:0};
+  const rm=Math.pow(1+o.k,1/12)-1,v=1/(1+rm);let s=0,j=0;
+  while(s<m){const d=R>0?Math.min(R,m-s):m-s;const P=this.core(o,d,o.p*Math.pow(1+o.delta,j));const f=Math.pow(v,s);
+   for(const x in T)T[x]+=P[x]*f;s+=d;j++;if(!(R>0))break}
+  return T},
+ rent(o,m){const rm=Math.pow(1+o.k,1/12)-1,v=1/(1+rm),ex=o.n*o.r,gs=ex*o.g;let a=0,gst=0;
+  for(let t=0;t<m;t++){const f=Math.pow(v,t);a+=ex*(1-o.tau)*f;gst+=o.gstCredit?gs*(1-v)*f:gs*(1-o.tau)*f}
+  return{rent:a,gst,total:a+gst}},
+ breakEven(o){let seen=false;for(let m=1;m<=60;m++){const b=this.buy(o,m).total,r=this.rent(o,m).total;if(r<b)seen=true;if(b<=r)return seen?m:0}return -1}
+};
+
+
+const CATS={laptop:{dec:35,run:6},desktop:{dec:28,run:5},workstation:{dec:26,run:6},mac:{dec:18,run:4}};
+const EQ=[['lap-basic','Laptops','Basic laptop','Core i5 · 8 GB · 256 GB SSD',46000,1450,'laptop'],['lap-biz','Laptops','Business laptop','Core i5 · 16 GB · 512 GB SSD',62000,1900,'laptop'],['lap-pro','Laptops','High-performance laptop','Core i7 / Ultra 7 · 32 GB · 1 TB SSD',115000,3500,'laptop'],
+['dsk-std','Desktops','Office desktop','HP / Lenovo / Dell · Core i5 · 8 GB · 256 GB SSD',40000,1100,'desktop'],['dsk-pro','Desktops','Performance desktop','Core i7 · 16 GB · 512 GB SSD',62000,1750,'desktop'],
+['ws-std','Workstations','Workstation','Core i7 / Ultra 7 · 32 GB · 1 TB SSD · GPU',160000,6800,'workstation'],['ws-high','Workstations','High-end workstation','Ultra 7 · 64 GB · 2 TB SSD · pro GPU',260000,11500,'workstation'],
+['mac-air','Mac systems','MacBook Air','Apple M4 · 16 GB · 512 GB SSD',115000,5200,'mac'],['mac-pro','Mac systems','MacBook Pro','Apple M4 Pro · 32 GB · 1 TB SSD',250000,11500,'mac']].map(a=>({id:a[0],g:a[1],name:a[2],spec:a[3],p:a[4],r:a[5],c:a[6]}));
+const DEF={eq:'lap-biz',n:50,T:24,mode:'cash',tax:25.17,tau:25.17,gstc:1,g:18,k:11,setup:1000,sell:10,wdv:40,loanRate:12,loanTerm:36,refresh:0,delta:0};
+let S={};const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+function applyEq(id){const e=EQ.find(x=>x.id===id);S.eq=id;S.p=e.p;S.r=e.r;S.dec=CATS[e.c].dec;S.run=CATS[e.c].run}
+function reset(){S=Object.assign({},DEF);applyEq(DEF.eq)}
+const inr=x=>{const a=Math.abs(x),s=x<0?'-':'';return a>=1e7?s+'₹'+(a/1e7).toFixed(2)+' crore':a>=1e5?s+'₹'+(a/1e5).toFixed(2)+' lakh':s+'₹'+Math.round(a).toLocaleString('en-IN')};
+const O=()=>({n:+S.n||1,p:+S.p||0,r:+S.r||0,k:S.k/100,tau:S.tau/100,g:S.g/100,gstCredit:+S.gstc==1,mode:S.mode,loanRate:S.loanRate/100,loanTerm:+S.loanTerm||36,setup:+S.setup||0,runPct:S.run/100,dec:S.dec/100,sell:S.sell/100,wdv:S.wdv/100,refresh:+S.refresh,delta:S.delta/100});
+const track=(e,p)=>{window.dataLayer&&dataLayer.push(Object.assign({event:e},p))};
+let tab='c',R={};
+function calc(){const o=O(),T=+S.T,b=CALC.buy(o,T),r=CALC.rent(o,T),be=CALC.breakEven(o);const e=EQ.find(x=>x.id===S.eq);
+ const d1=o.mode==='cash'?o.n*(o.p+o.setup):0,kept=Math.max(0,d1-o.n*o.r);R={o,T,b,r,be,sav:b.total-r.total,pct:(b.total-r.total)/b.total,d1,kept,e};return R}
+function msg(){const {sav,pct,be,T,d1,o}=R,e=R.e,hv=o.p>=100000;let h,sub,cls='';
+ if(sav>0){h=`Renting saves you ${inr(sav)} (${(pct*100).toFixed(1)}%)`;sub=o.mode==='cash'?`You also avoid ${inr(d1)} of upfront spend on day one.`:'A bank loan removes the upfront spend, but you still carry EMIs and ownership costs.';
+  if(be===-1)sub+=' Rent wins for every term up to 5 years.'}
+ else{cls='buy';h=`Buying is cheaper by ${inr(-sav)} at this duration`;sub=be===0?'With these numbers buying is cheaper at every duration. Renting still keeps cash free and moves you to newer models without a second purchase.':`Buying becomes cheaper from month ${be}. Need it for less than ${be} months? Get a quote.`}
+ if(hv&&be>0&&sav>0)sub+=` Break-even: month ${be}.`;return{h,sub,cls}}
+function render(){calc();const m=msg(),{b,r,be,T,kept}=R;
+ $('#Tl').textContent=T+' months ('+(T/12).toFixed(1).replace('.0','')+' yr)';
+ $('#head').className='card head '+m.cls;$('#head').innerHTML=`<small>Over ${T} months, for ${S.n} × ${R.e.name.toLowerCase()}</small><h2>${m.h}</h2><div>${m.sub}</div>`;
+ $('#cards').innerHTML=[['Net cost of renting',inr(r.total),'after tax, present value'],['Net cost of buying',inr(b.total),'after tax, present value'],['Upfront cash kept',inr(kept),R.o.mode==='cash'?'day-one saving':'loan funds the purchase'],['Break-even',be>0?'Month '+be:be===0?'At once':'Beyond 60','buying cheaper after']].map(c=>`<div><small>${c[0]}</small><b>${c[1]}</b><small>${c[2]}</small></div>`).join('');
+ $('#fine').textContent='Rates as of: 5 Dec 2026 (sample rates). Results are estimates based on the stated assumptions and are not tax or financial advice.';
+ $('#sent').textContent=be===-1?'With these numbers, renting stays cheaper for any duration up to 5 years.':be===0?'With these numbers, buying is cheaper at every duration.':`With these numbers, renting stays cheaper for any duration up to month ${be-1}.`;
+ drawTab();drawAge();sync()}
+function drawTab(){const o=R.o,T=R.T,el=$('#tab');
+ if(tab==='c'){const W=640,H=250,L=44,B=28,xs=m=>L+(W-L-14)*m/60;let mx=0;const A=[],Bu=[];for(let m=1;m<=60;m++){A.push(CALC.rent(o,m).total);Bu.push(CALC.buy(o,m).total);mx=Math.max(mx,A[m-1],Bu[m-1])}
+  const ys=v=>H-B-(H-B-14)*v/mx,pl=a=>a.map((v,i)=>(i?'L':'M')+xs(i+1).toFixed(1)+' '+ys(v).toFixed(1)).join('');
+  let g='';for(let i=0;i<=4;i++){const v=mx*i/4,y=ys(v);g+=`<line x1="${L}" x2="${W-14}" y1="${y}" y2="${y}" stroke="#E3E9EE"/><text x="${L-6}" y="${y+4}" font-size="10" text-anchor="end" fill="#5B6773">${(v/1e5).toFixed(0)}L</text>`}
+  for(let m=12;m<=60;m+=12)g+=`<text x="${xs(m)}" y="${H-8}" font-size="10" text-anchor="middle" fill="#5B6773">${m}m</text>`;
+  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Cost of renting and buying by duration">${g}<path d="${pl(A)}" fill="none" stroke="#0E7C73" stroke-width="2.5"/><path d="${pl(Bu)}" fill="none" stroke="#B8540B" stroke-width="2.5"/><line x1="${xs(T)}" x2="${xs(T)}" y1="10" y2="${H-B}" stroke="#12293F" stroke-dasharray="4 3"/><text x="${xs(T)+5}" y="22" font-size="11" fill="#12293F">Your duration: ${T}</text><text x="${W-14}" y="${ys(A[59])-6}" font-size="11" text-anchor="end" fill="#0E7C73" font-weight="600">Rent</text><text x="${W-14}" y="${ys(Bu[59])+14}" font-size="11" text-anchor="end" fill="#B8540B" font-weight="600">Buy</text></svg><p class="fine">Net cost after tax, in lakh rupees, if you need the equipment for that many months.</p>`}
+ if(tab==='b'){const b=R.b,r=R.r,rows=[['Rent paid, after tax',r.rent,0],['Purchase or loan payments',0,b.purchase],['GST cost (timing or not recoverable)',r.gst,b.gst],['Running costs, after tax',0,b.run],['Tax saving (depreciation, interest, exit)',0,b.tax],['Resale value',0,b.resale]];
+  el.innerHTML=`<table><tr><th></th><th>Rent</th><th>Buy</th></tr>${rows.map(x=>`<tr><td>${x[0]}</td><td>${x[1]?inr(x[1]):'-'}</td><td>${x[2]?inr(x[2]):'-'}</td></tr>`).join('')}<tr><td><b>Net cost</b></td><td><b>${inr(r.total)}</b></td><td><b>${inr(b.total)}</b></td></tr></table><p class="fine">Present values at ${S.k}% a year. ${o.gstCredit?'GST is claimed back, so only the timing cost shows. ':'GST is not recoverable here, so it is a cost. '}${o.mode==='cash'?'GST paid on day one for a purchase: '+inr(o.n*(o.p+o.setup)*o.g)+'.':''}</p>`}
+ if(tab==='y'){const ys=[1,2,3,4,5].map(y=>{const a=CALC.rent(o,12*y).total,b=CALC.buy(o,12*y).total;return`<tr><td>${y} year${y>1?'s':''}</td><td>${inr(a)}</td><td>${inr(b)}</td><td style="color:${b>a?'#0E7C73':'#B8540B'};font-weight:600">${b>a?'Rent saves ':'Buy saves '}${inr(Math.abs(b-a))}</td></tr>`}).join('');
+  el.innerHTML=`<table><tr><th>If you need it for</th><th>Rent</th><th>Buy</th><th>Difference</th></tr>${ys}</table>`}}
+function drawAge(){const T=+S.T,Rf=+S.refresh||24,seg=(a,c)=>`<i style="width:${a/T*100}%;background:${c}">${a>=T/6?'':''}</i>`;let rent='',s=0,j=0;while(s<T){const d=Math.min(Rf,T-s);rent+=`<i style="width:${d/T*100}%;background:${j%2?'#0E7C73':'#14938A'}">${d>=T/8?'New models':''}</i>`;s+=d;j++}
+ $('#age').innerHTML=`<div><span>Buying: the same device for all ${T} months, ${(T/12).toFixed(1).replace('.0','')} years old at the end</span><div class="trk"><i style="width:100%;background:linear-gradient(90deg,#4C8F8A,#7C6A3C,#8A4B2A)">Day one: latest, then ageing</i></div></div><div><span>Renting with a refresh every ${Rf} months: newer models at each swap</span><div class="trk">${rent}</div></div>`}
+function sync(){$$('[data-k]').forEach(i=>{if(i!==document.activeElement)i.value=S[i.dataset.k]});$('#eq').value=S.eq;$('#tax').value=[25.17,31.2,0].includes(+S.tau)?S.tau:'c';$('#gstc').value=S.gstc;$$('[data-mode]').forEach(b=>b.classList.toggle('on',b.dataset.mode===S.mode));$$('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));
+ const q=new URLSearchParams({eq:S.eq,units:S.n,months:S.T,mode:S.mode});history.replaceState(null,'','?'+q)}
+const link=()=>location.origin+location.pathname+'?'+new URLSearchParams({eq:S.eq,units:S.n,months:S.T,mode:S.mode});
+const summary=()=>{const m=msg();return`${S.n} × ${R.e.name} (${R.e.spec}) for ${S.T} months: ${m.h.toLowerCase()}. Rent ${inr(R.r.total)} vs buy ${inr(R.b.total)} after tax (sample rates).`};
+function share(){track('whatsapp_share',{equipment:S.eq});open('https://wa.me/?text='+encodeURIComponent(summary()+' '+link()),'_blank')}
+function quote(){track('quote_click',{equipment:S.eq,units:S.n,months:S.T});const t0=Date.now(),sp=new URLSearchParams(location.search);$('#dbody').innerHTML=`<h2 style="font-size:20px">Request an exact quote</h2><div class="sum"><b>Your numbers, already filled in</b><br>${S.n} × ${R.e.name} · ${S.T} months · ${R.sav>0?'saving '+inr(R.sav):'buying cheaper by '+inr(-R.sav)}</div>
+ <form id="qf"><label>Name</label><input name="name" required><label>Company</label><input name="company"><label>Work email</label><input name="email" type="email" required><label>Phone</label><input name="phone" type="tel" required><label>City</label><input name="city"><input class="hp" name="website" tabindex="-1" autocomplete="off"><label style="font-weight:400;margin-top:12px"><input type="checkbox" required style="width:auto"> I agree to be contacted by CJPL about this request.</label><div class="acts"><button class="btn p">Send request</button><button class="btn" type="button" onclick="dlg.close()">Cancel</button></div></form>`;dlg.showModal();
+ $('#qf').onsubmit=async e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target));if(f.website||Date.now()-t0<3000)return;const pl=Object.assign(f,{equipment:R.e.name,spec:R.e.spec,units:S.n,months:S.T,rent_total:Math.round(R.r.total),buy_total:Math.round(R.b.total),saving:Math.round(R.sav),page:link(),utm_source:sp.get('utm_source'),utm_medium:sp.get('utm_medium'),utm_campaign:sp.get('utm_campaign'),gclid:sp.get('gclid')});
+  if(CONFIG.FORM_ENDPOINT){try{await fetch(CONFIG.FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(pl)})}catch(x){}}
+  else open('mailto:'+CONFIG.EMAIL+'?subject='+encodeURIComponent('Rent vs buy quote request: '+pl.equipment)+'&body='+encodeURIComponent(Object.entries(pl).filter(x=>x[1]).map(x=>x[0]+': '+x[1]).join('\n')));
+  track('lead_submit',{equipment:S.eq});$('#dbody').innerHTML=`<h2 style="font-size:20px">Thank you. We have your request.</h2><p>${CONFIG.FORM_ENDPOINT?'An acknowledgement is on its way to your email.':'Your email app opened with the details. Please press send.'}</p><b>What happens next</b><ol><li>Sales opens with your numbers</li><li>You receive a written proposal</li><li>Delivery and support are arranged</li></ol><div class="acts"><button class="btn" onclick="print()">Download PDF summary</button><button class="btn" onclick="share()">Share on WhatsApp</button><button class="btn" onclick="dlg.close()">Close</button></div>`}}
+// events
+document.addEventListener('input',e=>{const k=e.target.dataset&&e.target.dataset.k;if(!k)return;S[k]=e.target.type==='number'||e.target.type==='range'?+e.target.value:e.target.value;if(k==='tau')S.tax=S.tau;render()});
+$('#eq').innerHTML=['Laptops','Desktops','Workstations','Mac systems'].map(g=>`<optgroup label="${g}">${EQ.filter(e=>e.g===g).map(e=>`<option value="${e.id}">${e.name} (${e.spec})</option>`).join('')}</optgroup>`).join('');
+$('#eq').onchange=e=>{applyEq(e.target.value);track('calculator_start',{equipment:S.eq});render()};
+$('#tax').onchange=e=>{if(e.target.value==='c'){const d=$('details');d.open=true;$('[data-k=tau]').focus();return}S.tau=+e.target.value;render()};$('#gstc').onchange=e=>{S.gstc=+e.target.value;render()};
+$$('[data-mode]').forEach(b=>b.onclick=()=>{S.mode=b.dataset.mode;render()});$$('.tabs button').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;track('tab_view',{tab});drawTab();sync()});
+$$('[data-quote]').forEach(b=>b.onclick=quote);$('#wa').onclick=$('#wa2').onclick=share;$('#reset').onclick=()=>{reset();render()};
+$('#cat').innerHTML='<tr><th>Configuration</th><th>Approx. price</th><th>Approx. rent / month</th><th></th></tr>'+EQ.map(e=>`<tr><td><b>${e.name}</b><br><small style="color:#5B6773">${e.spec}</small></td><td>${inr(e.p)}</td><td>${inr(e.r)}</td><td><button class="btn" data-use="${e.id}">Use</button></td></tr>`).join('');
+$$('[data-use]').forEach(b=>b.onclick=()=>{applyEq(b.dataset.use);render();scrollTo({top:0,behavior:'smooth'})});
+reset();const q=new URLSearchParams(location.search);if(EQ.some(e=>e.id===q.get('eq')))applyEq(q.get('eq'));if(+q.get('units'))S.n=+q.get('units');if(+q.get('months'))S.T=Math.min(60,+q.get('months'));if(q.get('mode')==='loan')S.mode='loan';
+render();track('page_view',{});
+</script></body></html>
