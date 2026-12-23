@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CJPL Master Structure for Main Service Pages</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Patrick+Hand&display=swap">
+<style>
+:root{--bg:#f6f3ec;--ink:#222;--line:#333;--soft:#e9e4d8;--mute:#6b665c;--note:#c2410c;--ok:#15803d;--card:#fffdf8;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b1a17;--ink:#eee;--line:#bbb;--soft:#2a2823;--mute:#a39e92;--note:#fb923c;--ok:#4ade80;--card:#23211d}}
+:root[data-theme="dark"]{--bg:#1b1a17;--ink:#eee;--line:#bbb;--soft:#2a2823;--mute:#a39e92;--note:#fb923c;--ok:#4ade80;--card:#23211d}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Patrick Hand","Segoe Print","Comic Sans MS",cursive,sans-serif;font-size:16px;line-height:1.35}
+header.top{padding:20px 18px 6px;max-width:1280px;margin:0 auto}
+h1.t{font-family:Caveat,"Segoe Print",cursive;font-size:34px;margin:0}
+.sub{color:var(--mute);margin:2px 0 10px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;color:var(--mute)}
+.wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.6fr);gap:22px;max-width:1280px;margin:0 auto;padding:10px 18px 40px}
+@media(max-width:900px){.wrap{grid-template-columns:1fr}}
+h2{font-family:Caveat,cursive;font-size:26px;margin:6px 0 10px}
+h2 span{font-size:15px;color:var(--mute);font-family:"Patrick Hand",cursive}
+.page{border:2.5px solid var(--line);border-radius:6px 12px 8px 14px/12px 6px 14px 8px;background:var(--card);padding:10px 10px 10px 18px;display:flex;flex-direction:column;gap:8px}
+.s{position:relative;border:1.8px dashed var(--line);border-radius:4px 9px 5px 10px;padding:6px 10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.s.solid{border-style:solid}
+.s b{flex:1 1 120px}
+.n{position:absolute;left:-14px;top:-9px;width:24px;height:24px;border-radius:50%;background:var(--note);color:#fff;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;border:2px solid var(--bg)}
+.tag{font-size:12px;border:1.4px solid currentColor;border-radius:10px;padding:0 7px;white-space:nowrap}
+.fix{color:var(--ok)}.swap{color:var(--note)}
+.tw{overflow-x:auto;border:2px solid var(--line);border-radius:6px 12px 8px 14px/12px 6px 14px 8px;background:var(--card)}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:14px}
+th,td{border:1.3px solid var(--line);padding:5px 7px;text-align:left;vertical-align:top}
+th{background:var(--soft);font-family:Caveat,cursive;font-size:18px}
+tr.grp td{background:var(--soft);font-family:Caveat,cursive;font-size:19px;color:var(--note)}
+td:first-child{font-weight:700;white-space:nowrap}
+.foot{color:var(--mute);font-size:14px;margin-top:10px}
+</style>
+</head>
+<body>
+<header class="top">
+<h1 class="t">✏️ CJPL – Master Structure for Main Service Pages</h1>
+<p class="sub">One skeleton for every main service page (no city pages). The left side is the fixed layout. The right side lists what each page swaps in.</p>
+<div class="legend"><span class="fix">● green = same on every page</span><span class="swap">● orange = content changes per page</span></div>
+</header>
+
+<div class="wrap">
+<section>
+<h2>Master skeleton <span>(top to bottom)</span></h2>
+<div class="page">
+ <div class="s"><span class="n">1</span><b>Header + breadcrumb</b><span class="tag fix">same</span></div>
+ <div class="s solid"><span class="n">2</span><b>Hero: H1, one line, 2 CTAs, trust chips, image</b><span class="tag swap">H1 + image</span></div>
+ <div class="s"><span class="n">3</span><b>Trusted-by client logos</b><span class="tag fix">same</span></div>
+ <div class="s"><span class="n">4</span><b>Why rent this from CJPL (5 benefits + image)</b><span class="tag swap">benefits</span></div>
+ <div class="s solid"><span class="n">5</span><b>CTA band: Request Quote / Call</b><span class="tag fix">same</span></div>
+ <div class="s"><span class="n">6</span><b>Specs table + 3 config cards</b><span class="tag swap">fields + cards</span></div>
+ <div class="s"><span class="n">7</span><b>Use cases (4 cards)</b><span class="tag swap">4 cards</span></div>
+ <div class="s"><span class="n">8</span><b>How it works (4 steps)</b><span class="tag fix">same</span></div>
+ <div class="s"><span class="n">9</span><b>Available in cities (links to city pages)</b><span class="tag swap">city links</span></div>
+ <div class="s"><span class="n">10</span><b>Testimonials (3)</b><span class="tag swap">pick relevant</span></div>
+ <div class="s solid"><span class="n">11</span><b>Short quote form, product pre-selected</b><span class="tag swap">pre-select</span></div>
+ <div class="s"><span class="n">12</span><b>FAQ accordion + FAQ schema</b><span class="tag swap">6–8 Qs</span></div>
+ <div class="s"><span class="n">13</span><b>Related rentals (4 cards)</b><span class="tag swap">links</span></div>
+ <div class="s"><span class="n">14</span><b>Footer: address, phone, all branches, hours</b><span class="tag fix">same</span></div>
+</div>
+</section>
+
+<section>
+<h2>What changes on each page <span>(sections 2, 6, 7 and extras)</span></h2>
+<div class="tw"><table>
+<tr><th>Page</th><th>H1 pattern (section 2)</th><th>Spec table fields (6)</th><th>Use cases (7)</th><th>Extra block / note</th></tr>
+
+<tr class="grp"><td colspan="5">Group A – End-user devices</td></tr>
+<tr><td>Rental Desktops</td><td>Desktop Rental Services in India</td><td>Make, processor, RAM, storage, monitor, OS</td><td>BPO/KPO, exam labs, offices, training</td><td>With / without OS option</td></tr>
+<tr><td>Rental Laptops</td><td>Corporate Laptop Rental Services in India</td><td>Make, processor, RAM, storage, display, graphics</td><td>Training, BPO, events, hybrid teams</td><td>Already sketched</td></tr>
+<tr><td>Rental Mac Systems</td><td>MacBook Air &amp; Pro on Rent in India</td><td>Model, chip, RAM, SSD, display</td><td>Design, dev, video, events</td><td>Confirm models in stock</td></tr>
+<tr><td>Rental Tablets</td><td>Tablet Rental Services in India</td><td>OS, screen size, storage, connectivity</td><td>Exams, field surveys, events, retail</td><td>Optional accessories</td></tr>
+<tr><td>Rental Workstations</td><td>Workstation Rental Services in India</td><td>Processor, GPU, RAM, storage</td><td>CAD, rendering, video, AI/ML</td><td>Software pre-install</td></tr>
+
+<tr class="grp"><td colspan="5">Group B – Enterprise devices</td></tr>
+<tr><td>Rental Servers</td><td>Servers on Rent for Business in India</td><td>Form factor, CPU, RAM, storage, OS/hypervisor</td><td>Data centres, DR, testing, projects</td><td>Add "Support &amp; SLA" block after 8</td></tr>
+<tr><td>Networking Devices</td><td>Networking Device Rental in India</td><td>Type (switch, router, firewall, AP), ports, speed</td><td>Offices, events, exam centres, branches</td><td>Link to Structured Cabling</td></tr>
+<tr><td>Storage Solutions</td><td>Rental Storage Solutions in India</td><td>Type (NAS/SAN), capacity, RAID, interface</td><td>Backup, data migration, projects</td><td>Short-term migration angle</td></tr>
+
+<tr class="grp"><td colspan="5">Group C – Security, printing, power</td></tr>
+<tr><td>Rental CCTV</td><td>CCTV Rental Services Across India</td><td>Camera type, resolution, NVR, storage days</td><td>Exam centres, events, sites, offices</td><td>Add "Installation included" note</td></tr>
+<tr><td>Managed Printing</td><td>Managed Printing Services in India</td><td>Print type, speed, volume plan, consumables</td><td>Offices, schools, exam work</td><td>Replace config cards with volume plans</td></tr>
+<tr><td>Rental Scanners</td><td>Scanner Rental Services in India</td><td>Type, speed (ppm), duplex, resolution</td><td>Digitization, OMR, admissions</td><td>Link to Document Digitization</td></tr>
+<tr><td>Backup UPS</td><td>UPS on Rent for Offices &amp; Exam Centres</td><td>Capacity (kVA), backup time, type</td><td>Exam centres, offices, events</td><td>Link to Rental DG Sets</td></tr>
+
+<tr class="grp"><td colspan="5">Group D – Service pages (swap specs for scope)</td></tr>
+<tr><td>Equipment Maintenance, System Integration, Security Vulnerability Assessment, E-waste</td><td>[Service name] Services in India</td><td>Replace with "Scope of service / what is included"</td><td>Industries served</td><td>Config cards become service packages. Add compliance or certificate note where it applies.</td></tr>
+<tr><td>Examination Services</td><td>Examination Support Services in India</td><td>Replace with services by phase (Pre / During / Post)</td><td>Exam types handled</td><td>Add case studies link and exam-scale numbers</td></tr>
+</table></div>
+<p class="foot">Spec fields, use cases and models above are starting placeholders. Confirm them with your actual inventory and services before writing the final page copy.</p>
+</section>
+</div>
+</body>
+</html>
