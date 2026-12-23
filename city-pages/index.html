@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en-IN"><head><meta charset="utf-8">
+<title>CJPL Laptop Rental in Delhi: two page designs</title>
+<meta name="claude:search" content="Two design options for a Computer Junction city service page, Laptop Rental Services in Delhi, built on a 14-section structure: header, hero, trusted by, why rent, quote band, specifications, use cases, how it works, nearby cities, testimonials, quote form, FAQ, related rentals and footer. Design 1 is organised by product and specs, Design 2 by industry and users.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;800&family=Public+Sans:wght@400;600&family=Fraunces:opsz,wght@9..144,600;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--tb:#fff;--tf:#16202b;--tl:#d5dce3;color-scheme:light dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--tb:#10151b;--tf:#e8edf2;--tl:#2a333d}}
+:root[data-theme=dark]{--tb:#10151b;--tf:#e8edf2;--tl:#2a333d}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 110px)}
+body{margin:0;background:var(--tb);color:var(--tf);font:16px/1.55 'Public Sans',system-ui,sans-serif}
+#tabs{position:sticky;top:0;z-index:60;display:flex;gap:6px;padding:8px 12px;background:var(--tb);border-bottom:1px solid var(--tl);overflow-x:auto}
+#tabs button{font:700 14px 'DM Sans',system-ui,sans-serif;padding:9px 16px;border:1px solid var(--tl);background:none;color:var(--tf);cursor:pointer;border-radius:6px;white-space:nowrap}
+#tabs button[aria-selected=true]{background:var(--tf);color:var(--tb)}
+.d1{--bg:#EEF2F6;--ink:#0C1B2E;--mu:#4d5f78;--ac:#1D4ED8;--a2:#F5A524;--cd:#fff;--ln:#cfd8e3;--fh:'Schibsted Grotesk',system-ui,sans-serif}
+.d2{--bg:#082B30;--ink:#F3EBDD;--mu:#a9c0be;--ac:#FFB627;--a2:#4FD1B5;--cd:#0E3A40;--ln:#1f5a60;--fh:'Fraunces',Georgia,serif}
+.dz{background:var(--bg);color:var(--ink);overflow-x:hidden}
+.dz *{box-sizing:border-box}
+.w{max-width:1160px;margin:0 auto;padding:0 20px}
+section{padding:56px 0}
+h1,h2,h3{font-family:var(--fh);line-height:1.1;margin:0 0 12px}
+h1{font-size:clamp(34px,5.2vw,58px)}h2{font-size:clamp(26px,3.4vw,38px)}h3{font-size:19px}
+p{margin:0 0 12px}.mu{color:var(--mu)}
+a{color:inherit}
+.btn{display:inline-block;padding:13px 22px;font:700 15px 'DM Sans',system-ui,sans-serif;text-decoration:none;border:2px solid var(--ac);color:var(--ink);background:none;cursor:pointer;margin:0 8px 8px 0}
+.btn.p{background:var(--ac);color:#fff}.d2 .btn.p{color:#082B30}
+.d1 .btn{border-radius:2px}.d2 .btn{border-radius:999px}
+:focus-visible{outline:3px solid var(--a2);outline-offset:2px}
+.card{background:var(--cd);border:1px solid var(--ln);padding:20px}
+.d1 .card{border-radius:2px;border-left:4px solid var(--ac)}.d2 .card{border-radius:28px 6px 28px 6px}
+.chip{display:inline-block;padding:6px 14px;border:1px solid var(--ln);background:var(--cd);color:var(--ink);font:500 14px 'DM Sans',system-ui,sans-serif;margin:0 6px 8px 0;text-decoration:none;cursor:pointer}
+.d1 .chip{border-radius:2px}.d2 .chip{border-radius:999px}
+button.chip[aria-pressed=true],a.chip.on{background:var(--ac);color:#fff;border-color:var(--ac)}.d2 button.chip[aria-pressed=true],.d2 a.chip.on{color:#082B30}
+.hd{position:sticky;top:50px;z-index:40;background:var(--cd);border-bottom:1px solid var(--ln)}
+.hd .w{display:flex;align-items:center;gap:16px;min-height:60px;flex-wrap:wrap}
+.hd nav{flex:1}.hd nav a{text-decoration:none;font-size:14px;margin-right:14px}
+.logo{font:800 20px var(--fh);text-decoration:none;color:var(--ac)}
+.hd .btn{margin:0;padding:9px 16px}
+.bc{font-size:13px;padding:10px 0;color:var(--mu)}
+.hero .w{display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:center}
+.hero svg{width:100%;height:auto;color:var(--ac)}
+.g{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.band .w{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:22px 20px;background:var(--ac);color:#fff}
+.d2 .band .w{color:#082B30}.band .btn{border-color:currentColor;color:inherit;margin:0 8px 0 0}.band .btn.p{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.bar{height:8px;background:var(--ln);margin:4px 0 12px}.bar i{display:block;height:100%;background:var(--a2)}
+table{border-collapse:collapse;width:100%;font-size:15px}td,th{border:1px solid var(--ln);padding:9px 12px;text-align:left;vertical-align:top}th{background:var(--cd);font-weight:600}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+.tabs{display:grid;grid-template-columns:260px 1fr;gap:20px}.tabs>div:first-child button{display:block;width:100%;text-align:left;margin:0 0 6px}
+details{border-bottom:1px solid var(--ln);padding:14px 0}summary{cursor:pointer;font-weight:600}
+form{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+input,select{font:inherit;padding:12px;border:1px solid var(--ln);background:var(--cd);color:var(--ink);width:100%}
+.d2 input,.d2 select{border-radius:12px}
+footer{background:#00161a;color:#e8ede9;padding:44px 0}.d1 footer{background:#0C1B2E}
+footer a{display:block;text-decoration:none;margin-bottom:6px;color:#cdd8d6}footer h3{color:#fff}
+.num{font:800 28px var(--fh);color:var(--ac)}
+@media(max-width:860px){.hero .w,.two,.tabs{grid-template-columns:1fr}.hd nav{display:none}section{padding:40px 0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<div id="tabs" role="tablist"><button role="tab" data-n="1">Design 1: Product and specs</button><button role="tab" data-n="2">Design 2: Industry and users</button></div>
+<div id="app"></div>
+<script>
+const U='https://www.cjpl.in/',PH='+91 81302 70000',TEL='tel:+918130270000',WA='https://api.whatsapp.com/send?phone=918130270000';
+const CF=[['Basic','Office tasks','Core i3 or Ryzen 3','4 to 8 GB','256 GB SSD','12" to 14"','Integrated',[30,35,25]],['Business','Multitasking','Core i5 or Ryzen 5','16 GB','512 GB SSD','14"','Integrated',[60,65,55]],['High-performance','Design and development','Core i7 to i9 or Ryzen 7','32 GB','1 TB SSD','15"','Up to 8 GB',[95,95,100]]];
+const PE=[['IT and software companies','Add developers fast without buying hardware.',2,'Scale a team up or down as projects start and end.'],['BPO and KPO','Equip a new batch or shift in days.',0,'Bulk rentals with replacements when a device fails.'],['Educational institutes and training','Fill a lab or run a workshop.',0,'Short plans from a few days, with software pre-installed.'],['Events and conferences','Laptops for the days you need them.',1,'Delivery, setup and pickup at your venue.'],['Hybrid and remote teams','Same laptop standard for everyone.',1,'Delivered to teams across Delhi NCR, upgrades on request.'],['Startups and professionals','Stay light on cash.',1,'Pay monthly instead of buying, and swap models later.']];
+const WHY=['CapEx to OpEx savings','Latest models, no obsolescence','Scale up or down fast','Repair or replacement included','Pre-installed software'];
+const ST=['Share your requirement','Get a quote','Delivery and setup','Support and return'];
+const CT=[['Gurugram','laptop-rental-services-in-gurugram/'],['Noida','laptop-rental-services-in-noida/'],['Mohali','laptop-rental-services-in-mohali/'],['Mumbai','laptop-rental-services-in-mumbai/'],['Bengaluru','laptop-rental-services-in-bengaluru/'],['Hyderabad','laptop-rental-services-in-hyderabad/'],['Chennai','laptop-rental-services-in-chennai/'],['Pune','best-laptop-rental-service-provider-in-pune/']];
+const FQ=[['What types of laptops can I rent in Delhi?','Basic models for daily tasks, business-class laptops, and high-performance laptops for development, design or data-heavy work.'],['Can I rent for a short period?','Yes. Short-term plans for events, training and workshops start from a few days. Longer plans run for months or years.'],['Do the laptops have software installed?','Yes. Every laptop has a genuine operating system, and we can install custom software for your project.'],['Do you deliver and pick up across Delhi NCR?','Yes. We deliver and collect across central, north, south, east and west Delhi, and in Noida, Gurugram and Ghaziabad.'],['Can you supply laptops in bulk?','Yes. We handle bulk rentals for team expansion, onboarding, remote teams and temporary offices.'],['What support is included?','24/7 technical support, with a quick replacement if a laptop has a hardware or software issue.'],['Can I upgrade or exchange a laptop later?','Yes. You can change the configuration during the rental, subject to availability and pricing.'],['How is pricing set, and what is the minimum duration?','Pricing depends on the configuration, quantity and rental period. Share your requirement and we will send a customised quote that states the plan and duration.']];
+const TM=[['We have rented laptops from CJPL for our office. They are in very good condition and delivery was on time. Surely, this is an excellent experience!','Adani'],['We needed a reliable exam IT rental company and we chose Computer Junction. They have provided 3000 desktop/laptops and fulfilled our expectations.','TCS']];
+const RL=[['Desktops','desktop-rental-services-in-delhi/'],['Mac systems','rental-mac-system-in-delhi/'],['Workstations','rental-workstation/'],['Tablets','rental-tablet-in-delhi-2/']];
+const lap=t=>`<svg viewBox="0 0 320 200" role="img" aria-label="Laptop"><rect x="50" y="10" width="220" height="140" rx="8" fill="none" stroke="currentColor" stroke-width="5"/><rect x="62" y="22" width="196" height="116" fill="var(--cd)"/><g id="scr" fill="var(--ink)" font-family="DM Sans,sans-serif" font-size="14">${t}</g><path d="M20 160h280l-18 26H38z" fill="currentColor"/></svg>`;
+const scr=a=>a.map((x,i)=>`<text x="76" y="${52+i*26}"${i==0?' font-weight="700" font-size="17"':''}>${x}</text>`).join('');
+const cta=t=>`<div class="band"><div class="w"><b style="font:800 22px var(--fh)">${t}</b><div><a class="btn p" href="#quote">Request quote</a><a class="btn" href="${TEL}">Call ${PH}</a></div></div></div>`;
+let N=1,sel=[0,0];
+function build(n){const d=n==1;
+const hero=d?`<h1>Corporate Laptop Rental Services in Delhi</h1><p class="mu" style="font-size:18px">Short and long term. Dell, HP, Lenovo, Acer. Delivered across Delhi NCR.</p><a class="btn p" href="#quote">Get a free quote</a><a class="btn" href="${WA}">WhatsApp us</a><div><span class="chip">30+ years</span><span class="chip">PAN India</span><span class="chip">Fast delivery</span><span class="chip">Support included</span></div>`
+:`<h1>Corporate Laptop Rental Services in Delhi</h1><p class="mu" style="font-size:18px">Tell us who the laptops are for. We match the configuration.</p><div>${PE.map((p,i)=>`<a class="chip" href="#users" data-p="${i}">${p[0]}</a>`).join('')}</div><a class="btn p" href="#quote">Get a free quote</a><a class="btn" href="${WA}">WhatsApp us</a>`;
+const heroR=d?lap(scr(['Business laptop','Core i5 · 16 GB','512 GB SSD · 14"','Windows, pre-installed']))+`<p class="mu" style="text-align:center">Typical specification. Customised to your need.</p>`:lap(scr(['Your team','IT · BPO · Events','Hybrid · Training','Matched to your use'])) ;
+const specs=d?`<section id="specs"><div class="w"><h2>Choose your laptop configuration</h2><p class="mu">Three popular setups. Every one is customisable.</p><div class="two"><div>${CF.map((c,i)=>`<button class="chip" style="display:block;width:100%;text-align:left;padding:14px" data-c="${i}" aria-pressed="${i==0}"><b>${c[0]}</b> · ${c[1]}</button>`).join('')}<p class="mu" style="margin-top:12px">Indicative performance level, relative to the other two.</p></div><div class="card" id="sheet"></div></div><h3 style="margin-top:28px">Available range</h3><table><tr><th>Make</th><td>Dell, HP, Lenovo, Acer, Microsoft</td></tr><tr><th>Processor</th><td>Core i3 to i9, Ryzen 3 to 7</td></tr><tr><th>RAM and storage</th><td>4 to 32 GB, 250 GB to 1 TB SSD</td></tr><tr><th>Display and graphics</th><td>12" to 15", up to 8 GB</td></tr></table></div></section>`
+:`<section id="specs"><div class="w"><h2>Recommended configuration by team</h2><p class="mu">Range: Dell, HP, Lenovo, Acer, Microsoft. Core i3 to i9 or Ryzen 3 to 7. 4 to 32 GB RAM. 250 GB to 1 TB SSD. 12" to 15" screens.</p><div style="overflow-x:auto"><table><tr><th>Team</th><th>Configuration</th><th>Typical spec</th></tr>${PE.map(p=>`<tr><td>${p[0]}</td><td>${CF[p[2]][0]}</td><td>${CF[p[2]][2]}, ${CF[p[2]][3]}, ${CF[p[2]][4]}</td></tr>`).join('')}</table></div></div></section>`;
+const use=d?`<section id="users" style="padding-top:0"><div class="w"><h2>Who rents laptops from us</h2>${PE.map((p,i)=>`<span class="chip">${p[0]}</span>`).join('')}</div></section>`
+:`<section id="users"><div class="w"><h2>Pick your team, see your setup</h2><div class="tabs"><div>${PE.map((p,i)=>`<button class="chip" data-p="${i}" aria-pressed="${i==0}">${p[0]}</button>`).join('')}</div><div class="card" id="sheet"></div></div></div></section>`;
+const why=`<section id="why"><div class="w"><div class="two"><div><h2>Why rent laptops from CJPL?</h2><p class="mu">Get bulk laptops on rent for your business with technical assistance.</p>${WHY.map(x=>`<p><b>✓ ${x}</b></p>`).join('')}</div><div>${d?`<div class="card"><div class="num">30+</div>years of IT rental experience</div><div class="card" style="margin-top:16px"><div class="num">9</div>branches with PAN India support</div>`:`<div class="card"><div class="num">24/7</div>technical support, with quick replacements</div><div class="card" style="margin-top:16px"><div class="num">PAN India</div>delivery, setup and pickup</div>`}</div></div></div></section>`;
+return`<div class="dz d${n}"><header class="hd"><div class="w"><a class="logo" href="${U}">Computer Junction</a><nav><a href="${U}">Home</a><a href="${U}about-us/">About</a><a href="${U}rental-laptop/">Products</a><a href="${U}rental-it-infrastructure-exam-center-services/">Exam services</a><a href="${U}blogs/">Resources</a><a href="${U}contact-us/">Contact</a></nav><a href="${TEL}" style="text-decoration:none;font-weight:700">${PH}</a><a class="btn p" href="#quote">Get quote</a></div></header>
+<div class="w bc">Home › IT Rental Products › Rental Laptops › Delhi</div>
+<section class="hero" style="padding-top:20px"><div class="w"><div>${hero}</div><div>${heroR}</div></div></section>
+<section style="padding:20px 0"><div class="w"><p class="mu" style="margin-bottom:8px">Trusted by</p>${['TCS','Wipro','HCLTech','Tech Mahindra','Coca-Cola','Lafarge'].map(x=>`<span class="chip">${x}</span>`).join('')}</div></section>
+${why}${cta('Need laptops this week? Talk to our team.')}${specs}${use}
+<section id="how"><div class="w"><h2>How it works</h2><div class="g">${ST.map((s,i)=>`<div class="card"><div class="num">${i+1}</div><h3>${s}</h3></div>`).join('')}</div></div></section>${cta('Ready when you are.')}
+<section id="near"><div class="w"><h2>Laptop rental near you</h2><p class="mu">Based in Delhi, serving Noida, Gurugram and Ghaziabad. Also in:</p><a class="chip on" href="${U}laptop-rental-services-in-delhi/">Delhi (you are here)</a>${CT.map(c=>`<a class="chip" href="${U+c[1]}">${c[0]}</a>`).join('')}</div></section>
+<section id="say"><div class="w"><h2>What clients say</h2><div class="g">${TM.map(t=>`<div class="card"><p>“${t[0]}”</p><b>${t[1]}</b></div>`).join('')}<div class="card" style="border-style:dashed"><p class="mu">Add a third client quote that mentions laptops: quote, name, company.</p></div></div></div></section>
+<section id="quote"><div class="w"><h2>Get your quote</h2><p class="mu" id="sum"></p><form id="f"><input placeholder="Name" aria-label="Name" required><input placeholder="Mobile" aria-label="Mobile" inputmode="tel" required><input placeholder="Email" type="email" aria-label="Email" required><select aria-label="City"><option>Delhi</option>${['Gurugram','Noida','Ghaziabad','Other'].map(x=>`<option>${x}</option>`).join('')}</select><select aria-label="Quantity"><option>1 to 10 laptops</option><option>11 to 50</option><option>51 to 200</option><option>200+</option></select><button class="btn p" style="margin:0">Request quote</button></form><p class="mu" id="ok" style="margin-top:10px"></p></div></section>
+<section id="faq"><div class="w"><h2>Frequently asked questions</h2>${FQ.map(q=>`<details><summary>${q[0]}</summary><p class="mu" style="margin-top:8px">${q[1]}</p></details>`).join('')}</div></section>${cta('Get a laptop rental quote for your team.')}
+<section id="rel"><div class="w"><h2>Related rentals in Delhi</h2>${RL.map(r=>`<a class="chip" href="${U+r[1]}">${r[0]}</a>`).join('')}</div></section>
+<footer><div class="w g"><div><h3>Computer Junction</h3><p>One of India’s leading enterprise IT and mobility rental providers.</p><p>C-129, Naraina Industrial Area, Phase I, New Delhi-110028<br>${PH} · contact@cjpl.in</p></div><div><h3>Quick links</h3><a href="${U}about-us/">About us</a><a href="${U}blogs/">Blogs</a><a href="${U}contact-us/">Contact</a><a href="${U}terms-and-conditions/">Terms and conditions</a><a href="${U}sitemap/">Sitemap</a></div><div><h3>Branches</h3><a href="${U}laptop-rental-services-in-delhi/">Delhi</a>${CT.map(c=>`<a href="${U+c[1]}">${c[0]}</a>`).join('')}</div><div><h3>Work hours</h3><p>Monday to Saturday<br>09:30 AM to 06:00 PM IST</p><a href="https://www.facebook.com/ComputerJunctionIN/">Facebook</a><a href="https://www.linkedin.com/company/computer-junction/">LinkedIn</a><a href="https://www.youtube.com/@ComputerJunctionITrental">YouTube</a></div></div></footer></div>`}
+function sheet(){const d=N==1,i=sel[N-1],s=$('#sheet');if(!s)return;
+if(d){const c=CF[i];s.innerHTML=`<h3>${c[0]}: ${c[1]}</h3>${['Processor','Memory','Storage'].map((l,k)=>`<small class="mu">${l}: ${c[2+k]}</small><div class="bar"><i style="width:${c[7][k]}%"></i></div>`).join('')}<p>Display ${c[5]} · Graphics ${c[6]}</p><a class="btn p" href="#quote">Get quote for ${c[0]}</a>`;
+$('#scr').innerHTML=scr([c[0]+' laptop',c[2],c[3]+' · '+c[4],c[5]+' display']);$('#sum').textContent='Product: rental laptops · Delhi · Configuration: '+c[0];}
+else{const p=PE[i],c=CF[p[2]];s.innerHTML=`<h3>${p[0]}</h3><p>${p[1]}</p><p class="mu">${p[3]}</p><p><b>Recommended: ${c[0]}</b><br>${c[2]}, ${c[3]}, ${c[4]}, ${c[5]} display</p><a class="btn p" href="#quote">Get quote for ${p[0]}</a>`;
+$('#scr').innerHTML=scr([p[0].split(' and ')[0],'Recommended: '+c[0],c[2],c[3]+' · '+c[4]]);$('#sum').textContent='Product: rental laptops · Delhi · Team: '+p[0]+' · Configuration: '+c[0];}
+$$('[data-c],#users [data-p]').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.c??b.dataset.p)==i))}
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+function show(n){N=n;$('#app').innerHTML=build(n);$$('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.n==n));
+$$('[data-c],[data-p]').forEach(b=>b.addEventListener('click',()=>{sel[N-1]=+(b.dataset.c??b.dataset.p);sheet()}));
+$('#f').onsubmit=e=>{e.preventDefault();$('#ok').textContent='Preview only: connect this form to your lead handler to send requests.'};sheet();
+try{history.replaceState(null,'','#d'+n)}catch(e){}}
+$$('#tabs button').forEach(b=>b.onclick=()=>{show(+b.dataset.n);scrollTo(0,0)});
+const s=document.createElement('script');s.type='application/ld+json';s.text=JSON.stringify({'@context':'https://schema.org','@type':'FAQPage',mainEntity:FQ.map(q=>({'@type':'Question',name:q[0],acceptedAnswer:{'@type':'Answer',text:q[1]}}))});document.head.appendChild(s);
+show(location.hash=='#d2'?2:1);
+</script></body></html>
